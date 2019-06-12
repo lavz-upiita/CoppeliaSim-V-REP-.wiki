@@ -4,10 +4,37 @@ This first part will show how to generate a single joint mechanism on the VREP i
 ## Primitive Shapes
 Primitive shapes are simple geometric shapes that can be used to create complex bodies. VREP supports 5 primitive shapes: Plane, Disc, Cuboid, Sphere and Cylinder.
 
-%imagen de formas primitivas
+%imagen VREPCon_01
 
 ## Creating a model
 
-For this tutorial, we will construct a single prismatic joint mechanism 
+For this tutorial, we will construct a single prismatic joint mechanism using primitive cuboids. 
 
-1.- For the base, 
+1.- Select "**Add**" on the right click menu, then select "**Primitive Shape**", and "**Cuboid**". This can be done using the "**Add**" menu on the **menu bar**.
+
+% imagen VREPCon_02
+
+Then select the XYZ dimensions of the cuboid; for this tutorial we will use a 0.1 meters cube. This body will be the base of the mechanism.
+
+**Note: All shapes are added on the middle of the scene by default.**
+
+% imagen VREPCon_03
+
+2.- Add a new cube of 0.05 meters. As mentioned before, all shapes are added on the middle of the scene, meaning the two cuboid will be superposed, and one most be moved. Select the second cuboid using the hierarchy list, and click on the move button
+
+% imagen VREPCon_04
+
+Then introduce the new XYZ coordinates on the position tab.  For this tutorial we change the Z coordinate to 0.125 meters, so the second cuboid will be above the first one. **Note: The position coordinates are of the centroid of the shape.**
+
+% imagen VREPCon_05
+
+% imagen VREPCon_06
+
+3.- Select "**Add**" on the right click menu, then select "**Joint**", and "**Prismatic**". This can be done using the "**Add**" menu on the **menu bar**.
+
+% imagen VREPCon_07
+
+**Note: All the joints are added on the middle of the scene with the direction of action along the positive Z axis.**
+
+First we move the joint so it 
+
