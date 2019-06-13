@@ -48,12 +48,24 @@ And rotate the joint 90 degrees along the XZ plane (BETA angle).
 
 %imagen VREPCon_12
 
-With this, all the pieces are accommodated. Finally we change the name of the pieces by double clicking the **name of the piece** in the hierarchy list. For this tutorial we use the names **Base**, **Link**, and **q1** for the first, second cuboids and the prismatic joint respectively. 
+With this, all the pieces are accommodated. Finally we change the name of the pieces by double clicking the **name of the piece** in the hierarchy list. For this tutorial we use the names **Base**, **Link**, and **q1** for the first, second cuboids and the prismatic joint respectively, this names will help to differentiate the pieces of the mechanism. 
 
 %imagen VREPCon_13
 
-4.- 
+4.- All the pieces are on the scene, but is necessary to define the hierarchy of the mechanism. For this tutorial, the **Base** cube will be the parent body, and will be unite with the **Link** cube trough the joint. 
+Select the joint **q1** on the hierarchy list and drag it above the **Base** cube icon.
 
+% imagen VREPCon_14
+
+Now drag the **Link** cube above the **q1** joint.
+
+% imagen VREPCon_15
+
+Now the mechanism is complete, and we are ready to add the script.
+
+## Making the script
+
+Add a non-threated child script to the **Base** body ()
 
 
 
