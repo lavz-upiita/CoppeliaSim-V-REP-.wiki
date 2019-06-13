@@ -63,7 +63,7 @@ Now drag the **Link** cube above the **q1** joint.
 
 Now the mechanism is complete, and we are ready to add the script.
 
-## Making the script
+## Making the script and enable motor
 
 Add a non-threated child script to the **Base** body ([See the tutorial](https://github.com/lavz-upiita/VREP/wiki/VREP-and-ROS-Communication-(First-program))). Copy the nest code to the script.
 
@@ -88,11 +88,28 @@ function sysCall_actuation()
     simROS.publish(publisher,{data=sim.getJointPosition(hJointq1)})
 end
 ```
-For the model to work, we need to enable the motor of the prismatic joint. Select the joint on the hierarchy list and double click the joint icon ()
+For the model to work, we need to enable the motor of the prismatic joint. Select the joint on the hierarchy list and double click the joint icon (not the name) to open the properties window.
+
+% Imagen VREPCon_16
+
+Click **Show dynamic properties dialog** button, and check **Motor enable**. 
+
+% Imagen VREPCon_17
 
 ## Testing the Model
 
+It's time to check the program. Close VREP and type the next command on a linux terminal
 
+`$ roscore`
 
+Then restart VREP ([See the tutorial](https://github.com/lavz-upiita/VREP/wiki/VREP-and-ROS-Communication-(First-program))). Start the simulation by clicking the Start button 
 
+% imagen VREPCon_18
 
+Open a new terminal and type the next command
+
+`$ rostopic list`
+
+If the topics "/ctrl" and "/q1pos" are shown then the script works correctly and is ready to receive a ROS message.
+
+% imagen VREPCOn_19
