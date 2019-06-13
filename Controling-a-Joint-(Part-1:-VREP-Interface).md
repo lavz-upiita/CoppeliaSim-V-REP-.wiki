@@ -4,6 +4,7 @@ This first part will show how to generate a single joint mechanism on the VREP i
 ## Primitive Shapes
 Primitive shapes are simple geometric shapes that can be used to create complex bodies. VREP supports 5 primitive shapes: Plane, Disc, Cuboid, Sphere and Cylinder.
 
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/VREPROS_2/VREPCon_1.png)
 %imagen VREPCon_01
 
 ## Creating a model
