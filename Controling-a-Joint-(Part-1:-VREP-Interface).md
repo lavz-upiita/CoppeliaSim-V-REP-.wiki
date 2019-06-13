@@ -67,23 +67,31 @@ Now the mechanism is complete, and we are ready to add the script.
 
 Add a non-threated child script to the **Base** body ([See the tutorial](https://github.com/lavz-upiita/VREP/wiki/VREP-and-ROS-Communication-(First-program))). Copy the nest code to the script.
 
-
 ```
+-- ROS Callback function
 function subCallback(msg)
+    -- Each time a new message is publish, assign the new data as the new target velocity of the joint 
     sim.setJointTargetVelocity(hJointq1,msg.data)
 end
 
+-- Initialization function
 function sysCall_init()
-    hJointq1=sim.getObjectHandle('q1')
+    hJointq1=sim.getObjectHandle('q1') -- Object handler for the prismatic joint
     
-    publisher=simROS.advertise('/q1pos','std_msgs/Float32')
-    subscriber=simROS.subscribe('/ctrl','std_msgs/Float32','subCallback')
+    -- ROS elements declarations
+    publisher=simROS.advertise('/q1pos','std_msgs/Float32') -- ROS publisher('topic','message type')
+    subscriber=simROS.subscribe('/ctrl','std_msgs/Float32','subCallback') -- ROS subscriber('topic','message type','callback function name') 
 end
 
 function sysCall_actuation()
+    -- Publish the q1 joint position each actuation fase
     simROS.publish(publisher,{data=sim.getJointPosition(hJointq1)})
 end
 ```
+For the model to work, we need to enable the motor of the prismatic joint. Select the joint on the hierarchy list and double click the joint icon ()
+
+## Testing the Model
+
 
 
 
