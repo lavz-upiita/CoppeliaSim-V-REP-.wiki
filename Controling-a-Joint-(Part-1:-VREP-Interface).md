@@ -65,7 +65,25 @@ Now the mechanism is complete, and we are ready to add the script.
 
 ## Making the script
 
-Add a non-threated child script to the **Base** body ()
+Add a non-threated child script to the **Base** body ([See the tutorial](https://github.com/lavz-upiita/VREP/wiki/VREP-and-ROS-Communication-(First-program))). Copy the nest code to the script.
+
+
+```
+function subCallback(msg)
+    sim.setJointTargetVelocity(hJointq1,msg.data)
+end
+
+function sysCall_init()
+    hJointq1=sim.getObjectHandle('q1')
+    
+    publisher=simROS.advertise('/q1pos','std_msgs/Float32')
+    subscriber=simROS.subscribe('/ctrl','std_msgs/Float32','subCallback')
+end
+
+function sysCall_actuation()
+    simROS.publish(publisher,{data=sim.getJointPosition(hJointq1)})
+end
+```
 
 
 
