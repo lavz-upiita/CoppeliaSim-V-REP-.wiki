@@ -36,5 +36,25 @@ Then introduce the new XYZ coordinates on the position tab.  For this tutorial w
 
 **Note: All the joints are added on the middle of the scene with the direction of action along the positive Z axis.**
 
-First we move the joint so it 
+First we move the joint so its centroid is positioned between both cuboids.
+
+%imagen VREPCon_10
+
+Then we rotate the joint so the axis of action (local Z axis) runs along the world X axis. Select the joint using the hierarchy list and click on the rotate button. 
+
+%imagen VREPCon_11
+
+And rotate the joint 90 degrees along the XZ plane (BETA angle).
+
+%imagen VREPCon_12
+
+With this, all the pieces are accommodated. Finally we change the name of the pieces by double clicking the **name of the piece** in the hierarchy list. For this tutorial we use the names **Base**, **Link**, and **q1** for the first, second cuboids and the prismatic joint respectively. 
+
+%imagen VREPCon_13
+
+4.- 
+
+
+
+
 
