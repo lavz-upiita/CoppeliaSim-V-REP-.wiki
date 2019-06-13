@@ -43,6 +43,7 @@ Then we rotate the joint so the axis of action (local Z axis) runs along the wor
 And rotate the joint 90 degrees along the XZ plane (BETA angle).
 
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/VREPROS_2/VREPCon_12.png)
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/VREPROS_2/VREPCon_20.png)
 
 With this, all the pieces are accommodated. Finally we change the name of the pieces by double clicking the **name of the piece** in the hierarchy list. For this tutorial we use the names **Base**, **Link**, and **q1** for the first, second cuboids and the prismatic joint respectively, this names will help to differentiate the pieces of the mechanism. 
 
