@@ -1,0 +1,1 @@
+This tutorial shows how to communicate CoppeliaSim and Simulink through ROSInterface.
