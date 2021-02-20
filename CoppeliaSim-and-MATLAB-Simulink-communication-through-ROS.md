@@ -27,39 +27,37 @@ This scene contains a 3D model of an inverted pendulum with its revolute joint, 
 
 This scene also has a non-threaded child script that communicates with ROS, the script subscribes to topic _u_ and publishes topics _q_ and _dq_. The script's code is shown below.
 
-`
-function subCallBack(msg)
-    sim.setJointTargetVelocity(hJointq1, msg.data)
-end
+`function subCallBack(msg)`
+    `sim.setJointTargetVelocity(hJointq1, msg.data)`
+`end`
 
-function sysCall_init() -- do some initialization here
-    -- Create object handlers
-    hJointq1 = sim.getObjectHandle('q1')
-    -- Check if RosInterface is there:
-    rosInterfacePresent = simROS
-    -- Prepare publishers and subscribers
-    if rosInterfacePresent then
-        q_publisher = simROS.advertise('/q', 'std_msgs/Float32')
-        dq_publisher = simROS.advertise('/dq', 'std_msgs/Float32')
-        u_subscriber = simROS.subscribe('/u', 'std_msgs/Float32', 'subCallBack')
-    end
+`function sysCall_init() -- do some initialization here`
+    `-- Create object handlers`
+    `hJointq1 = sim.getObjectHandle('q1')`
+    `-- Check if RosInterface is there:`
+    `rosInterfacePresent = simROS`
+    `-- Prepare publishers and subscribers`
+    `if rosInterfacePresent then`
+        `q_publisher = simROS.advertise('/q', 'std_msgs/Float32')`
+        `dq_publisher = simROS.advertise('/dq', 'std_msgs/Float32')`
+        `u_subscriber = simROS.subscribe('/u', 'std_msgs/Float32', 'subCallBack')`
+    `end`
     
-end
+`end`
 
-function sysCall_actuation() -- put your actuation code here
-    if rosInterfacePresent then
-        simROS.publish(q_publisher, {data=sim.getJointPosition(hJointq1)})
-        simROS.publish(dq_publisher, {data=sim.getJointTargetVelocity(hJointq1)})
-    end
-end
+`function sysCall_actuation() -- put your actuation code here`
+    `if rosInterfacePresent then`
+        `simROS.publish(q_publisher, {data=sim.getJointPosition(hJointq1)})`
+        `simROS.publish(dq_publisher, {data=sim.getJointTargetVelocity(hJointq1)})`
+    `end`
+`end`
 
-function sysCall_cleanup() -- do some clean-up here
-    if rosInterfacePresent then
-        simROS.shutdownPublisher(q_publisher)
-        simROS.shutdownPublisher(dq_publisher)
-        simROS.shutdownSubscriber(u_subscriber)
-    end
-end
+`function sysCall_cleanup() -- do some clean-up here`
+    `if rosInterfacePresent then`
+        `simROS.shutdownPublisher(q_publisher)`
+        `simROS.shutdownPublisher(dq_publisher)`
+        `simROS.shutdownSubscriber(u_subscriber)`
+    `end`
+`end`
 
--- See the user manual or the available code snippets for additional callback functions and details
-`
+`-- See the user manual or the available code snippets for additional callback functions and details`
