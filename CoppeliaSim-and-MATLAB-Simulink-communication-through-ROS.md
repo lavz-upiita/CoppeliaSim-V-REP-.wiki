@@ -64,3 +64,5 @@ end
 
 -- See the user manual or the available code snippets for additional callback functions and details
 ```
+## Running simulation
+It is necessary to first run the CoppeliaSim scene and then run Simulink model; notice that both (Simulink model and CoppeliaSim scene) have the same step size (_dt=1ms_).
