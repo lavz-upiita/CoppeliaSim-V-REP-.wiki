@@ -7,12 +7,12 @@ For this tutorial, CoppeliaSim V4.1.0 and MATLAB R2020b (ROS toolbox required) w
 CoppeliaSim [scene](https://github.com/lavz-upiita/CoppeliaSim-V-REP-/raw/master/scenes/InvertedPendulum.ttt) and Simulink [model](https://github.com/lavz-upiita/CoppeliaSim-V-REP-/raw/master/scenes/PID_Pendulum_ROS.slx).
 
 ## Open CoppeliaSim
-To communicate through ROS messages CoppeliaSim must load **ROSInterface** at launch, for this to happen, the ROS master node must be running before launch CoppeliaSim. Follow the next instructions:
-1. Open a terminal and start the ROS master node
+In order to communicate through ROS messages, CoppeliaSim must load **ROSInterface** at launch, for this to happen, ROS master node must be running before launch CoppeliaSim. Follow the next instructions:
+1. Open a terminal and start ROS master node
 
 `$ roscore`
 
-2. Open a new terminal open the CoppeliaSim application
+2. Open a new terminal and open the CoppeliaSim application
 
 `$ cd CS_ROOT && ./coppeliaSim.sh`
 
@@ -24,6 +24,7 @@ This model receives pendulum's angular position through topic _q_ and angular ve
 
 ## CoppeliaSim scene
 This scene contains a 3D model of an inverted pendulum with its revolute joint, as shown in the picture below.
+![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/CS_ROS_SMLK/ROS_CS_1.png)
 
 This scene also has a non-threaded child script that communicates with ROS, the script subscribes to topic _u_ and publishes topics _q_ and _dq_. The script's code is shown below.
 
