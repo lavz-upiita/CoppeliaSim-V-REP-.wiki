@@ -17,7 +17,7 @@ To communicate through ROS messages CoppeliaSim must load **ROSInterface** at la
 `$ cd CS_ROOT && ./coppeliaSim.sh`
 
 ## Explaining the Simulink model
-The Simulink model is shown in the following image, the most important blocks are the ones that allow the communication with ROS (they can be found on ROS Toolbox); there is one block for subscribing to a topic and there is another to publish a topic, notice that data conversion is required.
+The Simulink model is shown in the following image, the most important blocks (for this tutorial) are the ones that allow the communication with ROS (they can be found on ROS Toolbox); there is one block for subscribing to a topic and there is another to publish a topic, notice that data conversion is required.
 ![](https://raw.githubusercontent.com/lavz-upiita/WikiImages/master/WikiImages/CS_ROS_SMLK/ROS_SMLK_1.png)
 
 This model receives the angular position of the pendulum through the topic _q_ and the angular velocity through the topic _dq_ ; also it sends the necessary torque to move the pendulum through the topic _u_. The remaining blocks are used to compute the control law and plot signals.
