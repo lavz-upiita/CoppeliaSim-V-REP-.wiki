@@ -17,16 +17,18 @@ In order to communicate through ROS messages, CoppeliaSim must load **ROSInterfa
 `$ cd CS_ROOT && ./coppeliaSim.sh`
 
 ## Simulink model
-The Simulink model is shown in the following image, the most important blocks (for this tutorial) are the ones that allow the communication with ROS (they can be found on ROS Toolbox); there is one block for subscribing to a topic and there is another to publish a topic, notice that data conversion is required.
+The Simulink model is shown in the following image, the most important blocks (for this tutorial) are the ones that allow the communication with ROS (they can be found in ROS Toolbox); there is one block for subscribing to a topic and there is another one to publish a topic, notice that data conversion is required.
+
 ![](https://raw.githubusercontent.com/lavz-upiita/WikiImages/master/WikiImages/CS_ROS_SMLK/ROS_SMLK_1.png)
 
 This model receives pendulum's angular position through topic _q_ and angular velocity through topic _dq_; also it sends the necessary torque to move the pendulum through topic _u_. The remaining blocks are used to compute the control law and plot signals.
 
 ## CoppeliaSim scene
 This scene contains a 3D model of an inverted pendulum with its revolute joint, as shown in the picture below.
+
 ![](https://github.com/lavz-upiita/WikiImages/blob/master/WikiImages/CS_ROS_SMLK/ROS_CS_1.png)
 
-This scene also has a non-threaded child script that communicates with ROS, the script subscribes to topic _u_ and publishes topics _q_ and _dq_. The script's code is shown below.
+This scene also has a non-threaded child script that communicates with ROS, the script subscribes to topic _u_ and publishes topics _q_ and _dq_. The script code is shown below.
 
 ```
 function subCallBack(msg)
